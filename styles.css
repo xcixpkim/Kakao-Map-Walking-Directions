@@ -1,78 +1,78 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f9;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
+:root{color-scheme:light dark;--bg:#eef4ef;--card:#fff;--field:#f3f6f4;--ink:#122018;--sub:#617067;--line:#e1e8e3;--brand:#15803d;--brand2:#22a35a;--end:#e5484d}
+@media(prefers-color-scheme:dark){:root{--bg:#0c120e;--card:#161e19;--field:#202a23;--ink:#eef5f0;--sub:#9fb0a5;--line:#2d3a31;--brand:#22a35a;--brand2:#34c073;--end:#ff6b70}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 20% 0,#22a35a33,transparent 55%),var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+.card{width:100%;max-width:440px;padding:28px 20px 20px;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 24px 60px -20px #0b3d1f40}
+.badge{display:inline-block;padding:5px 12px;border-radius:99px;background:#22a35a1f;color:var(--brand2);font-size:.78rem;font-weight:800}
+h1{margin:12px 0 4px;font-size:1.7rem;letter-spacing:-.03em}
+.lead{margin:0 0 22px;color:var(--sub);font-size:.95rem}
+.route{position:relative;display:flex;flex-direction:column;gap:10px}
+.field{display:flex;align-items:center;gap:12px;padding:10px 64px 10px 16px;background:var(--field);border:2px solid transparent;border-radius:18px}
+.field:focus-within{border-color:var(--brand2)}
+.field i{flex:none;width:12px;height:12px;border:3px solid var(--brand2);border-radius:50%}
+.field.to i{border-color:var(--end)}
+.field div{flex:1;min-width:0}
+button{font-family:inherit;touch-action:manipulation}
+button{min-height:48px;padding:0 16px;border:0;border-radius:14px;background:var(--field);color:var(--ink);font-size:.95rem;font-weight:700;cursor:pointer;transition:transform .12s,opacity .2s}
+button:active:not(:disabled){transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+button:disabled{cursor:default}
+#swap{position:absolute;right:10px;top:50%;margin-top:-24px;width:48px;padding:0;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 12px #0002;font-size:1.3rem}
+.main{width:100%;min-height:58px;margin-top:18px;border-radius:18px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:1.1rem;box-shadow:0 10px 24px -8px var(--brand2)}
+.main:disabled{background:var(--field);color:var(--sub);box-shadow:none}
+#clear{display:block;margin:8px auto 0;background:transparent;color:var(--sub)}
+#guide{min-height:1.3em;margin:8px 0 0;text-align:center;font-size:.88rem;color:var(--end)}
+[hidden]{display:none!important}
+dialog{width:90vw;height:90vh;height:90dvh;max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:20px;overflow:hidden;background:var(--card);color:var(--ink);box-shadow:0 -10px 50px #0006}
+dialog[open]{display:flex;flex-direction:column;animation:up .25s ease-out}
+dialog::backdrop{background:#06140ab3;backdrop-filter:blur(4px)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.chrome{display:flex;align-items:center;gap:8px;padding:10px;border-bottom:1px solid var(--line)}
+.address{flex:1;min-width:0;height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--field);color:var(--sub);font-size:13px}
+.chrome button{flex:none;width:48px;padding:0;border-radius:50%;font-size:1.1rem}
+.view{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0}
+iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
+.foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 14px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:.82rem;color:var(--sub)}
+#tip{flex-basis:100%}
+#tip:empty{display:none}
+.foot:has(#tip:empty){display:none}
+.chrome,.foot{flex:none}
+/* 좁은 모달(휴대폰 세로): 여백 축소 */
+@media(max-width:600px){.chrome{gap:4px;padding:6px}.address{padding:0 10px}.chrome button{width:40px;min-height:40px}.foot{padding:6px 10px;font-size:.72rem;gap:4px}}
+/* 태블릿·PC */
+@media(min-width:768px) and (min-height:600px){.card{max-width:500px;padding:36px 32px 24px}}
+/* 높이가 낮은 화면(휴대폰 가로) */
+@media(orientation:landscape) and (max-height:600px){
+ body{padding:8px 16px}
+ .card{padding:14px 20px 10px}
+ h1{margin:6px 0 2px;font-size:1.4rem}
+ .lead{margin:0 0 10px}
+ .route{gap:8px}
+ .field{padding-top:6px;padding-bottom:6px}
+ .main{margin-top:10px;min-height:48px}
+ #clear{margin-top:4px}
+ .chrome{padding:4px 8px}
+ .chrome button{min-height:40px;width:40px}
+ .address{height:36px}
+ .foot{padding:4px 12px max(4px,env(safe-area-inset-bottom));font-size:.72rem}
 }
-* {
-    box-sizing: border-box;
-}
-.container {
-    background-color: #fff;
-    border-radius: 8px;
-    padding: 20px;
-    max-width: 400px;
-    width: 100%;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-h1 {
-    text-align: center;
-    color: #333;
-    margin-bottom: 30px;
-}
-.form-group {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 20px;
-}
-label {
-    font-weight: bold;
-    margin-bottom: 5px;
-    color: #444;
-}
-select {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-}
-select:focus {
-    border-color: #4CAF50;
-    outline: none;
-    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
-}
-.button-row {
-    display: flex;
-    gap: 10px;
-    margin: 10px 0 20px;
-}
-.button-row button {
-    flex: 1;
-}
-button {
-    padding: 10px;
-    background-color: #4CAF50;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: bold;
-    transition: background-color 0.2s ease;
-}
-button:hover {
-    background-color: #45a049;
-}
-button.delete-btn {
-    background-color: #f44336;
-}
-button.delete-btn:hover {
-    background-color: #d32f2f;
-}
-.main-btn {
-    width: 100%;
-    font-size: 16px;
-}
+.cap{display:block;color:var(--sub);font-size:.75rem;font-weight:700}
+.pick{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:0;background:transparent;border-radius:8px;text-align:left;font-size:17px}
+.pick.empty{color:var(--sub);font-weight:500}
+/* 캠퍼스맵과 같은 모양: 숫자는 파란 원, 알파벳은 흰 원 */
+.num{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#14539f;color:#fff;font:800 .8rem/1 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums;text-align:center}
+.num.letter{background:#fff;color:#122018;box-shadow:inset 0 0 0 2px #8a968f}
+#picker{width:min(440px,92vw);height:auto;max-height:80vh;max-height:80dvh}
+#picker[open]{display:flex;flex-direction:column}
+.phead{display:flex;flex:none;align-items:center;justify-content:space-between;padding:10px 10px 10px 20px;border-bottom:1px solid var(--line)}
+.phead h2{margin:0;font-size:1.1rem}
+.phead button{width:48px;padding:0;border-radius:50%}
+#list{margin:0;padding:8px;list-style:none;overflow-y:auto;min-height:0}
+#list button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;background:transparent;text-align:left}
+#list button[aria-current]{background:var(--field);box-shadow:inset 0 0 0 2px var(--brand2)}
+#list button:disabled{opacity:.45}
+#list small{margin-left:auto;flex:none;font-size:.72rem;color:var(--sub)}
+.source{margin-top:12px;text-align:center;font-size:.7rem;line-height:1.6;color:var(--sub)}
+.source a{color:inherit;text-underline-offset:2px}
