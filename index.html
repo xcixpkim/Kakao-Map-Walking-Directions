@@ -1,40 +1,46 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- 구글 검색 색인 제외 -->
-<meta name="googlebot" content="noindex" />
+<meta name="googlebot" content="noindex">
 <title>카카오맵 기반 동의대 도보 길찾기</title>
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<main class="card">
+  <span class="badge">동의대 가야캠퍼스</span>
+  <h1>도보 길찾기</h1>
+  <p class="lead">출발지와 도착지를 고르고 경로를 확인하세요.</p>
+  <div class="route">
+    <div class="field"><i></i><div><span class="cap">출발지</span><button type="button" class="pick" id="startBtn" aria-haspopup="dialog"></button><select id="start" hidden></select></div></div>
+    <div class="field to"><i></i><div><span class="cap">도착지</span><button type="button" class="pick" id="endBtn" aria-haspopup="dialog"></button><select id="end" hidden></select></div></div>
+    <button type="button" id="swap" aria-label="출발지와 도착지 바꾸기">⇅</button>
+  </div>
+  <button type="button" id="find" class="main">경로 찾기</button>
+  <button type="button" id="clear">모두 지우기</button>
+  <p id="guide" aria-live="polite"></p>
+  <footer class="source">건물 목록 출처: <a href="https://www.deu.ac.kr/www/deu-campus-map.do" target="_blank" rel="noopener noreferrer">동의대학교 캠퍼스맵</a><br>(최종수정일 2026.04.06 캠퍼스맵 기준)</footer>
+</main>
 
-<div class="container">
-    <h1>동의대 도보 길찾기</h1>
+<dialog id="picker" aria-labelledby="pickerTitle">
+  <div class="phead"><h2 id="pickerTitle"></h2><button type="button" id="pickerClose" aria-label="닫기">✕</button></div>
+  <ul id="list"></ul>
+</dialog>
 
-    <!-- 출발지 -->
-    <div class="form-group">
-        <label for="start">출발지</label>
-        <select id="start"></select>
-    </div>
-
-    <!-- 버튼 두 개 -->
-    <div class="button-row">
-        <button onclick="swapPoints()">출발/도착 바꾸기</button>
-        <button class="delete-btn" onclick="clearSelection()">모두 지우기</button>
-    </div>
-
-    <!-- 도착지 -->
-    <div class="form-group">
-        <label for="end">도착지</label>
-        <select id="end"></select>
-    </div>
-
-    <button class="main-btn" onclick="findRoute()">경로 찾기</button>
-</div>
+<dialog id="modal" aria-label="카카오맵 도보 경로">
+  <div class="chrome">
+    <button type="button" id="reload" aria-label="새로고침">↻</button>
+    <input id="address" class="address" readonly aria-label="현재 연 주소">
+    <button type="button" id="close" aria-label="닫기">✕</button>
+  </div>
+  <div class="view" id="view"></div>
+  <div class="foot">
+    <span id="tip"></span>
+  </div>
+</dialog>
 
 <script src="script.js"></script>
-
 </body>
 </html>
