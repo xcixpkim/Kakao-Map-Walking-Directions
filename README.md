@@ -1,4 +1,4 @@
-# Kakao-Map-Walking-Directions
+# KakaoMap-URL-Wayfinder
 
 **HTML, CSS, JavaScript로 동의대 캠퍼스 도보 경로를 안내하는 웹 애플리케이션**
 
@@ -9,7 +9,7 @@
 
 ## 개요
 
-본 프로젝트 **Kakao-Map-Walking-Directions**는 **HTML5, CSS3, JavaScript**를 활용해 **동의대학교 가야캠퍼스의 건물과 시설 간 도보 경로를 간편하게 확인하는 것**을 목표로 제작된 **웹 애플리케이션**입니다.  
+본 프로젝트 **KakaoMap-URL-Wayfinder**는 **HTML5, CSS3, JavaScript**를 활용해 **동의대학교 가야캠퍼스의 건물과 시설 간 도보 경로를 간편하게 확인하는 것**을 목표로 제작된 **웹 애플리케이션**입니다.  
 사용자는 **출발지와 도착지 선택**을 통해 **카카오맵의 도보 경로**를 확인할 수 있습니다.  
 별도의 서버 환경이나 빌드 과정 없이 **웹 브라우저**에서 클라이언트 사이드(Client-side)로 작동하여 단순하고 빠르게 실행 가능합니다.
 
@@ -40,7 +40,7 @@
 
 ### GitHub Pages
 
-https://xcixpkim.github.io/Kakao-Map-Walking-Directions/
+https://xcixpkim.github.io/KakaoMap-URL-Wayfinder/
 
 ### 로컬에서 실행
 
